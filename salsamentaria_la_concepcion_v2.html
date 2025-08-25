@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salsamentaria La Concepción | Productos Frescos y Al Mejor Precio</title>
+  <meta name="description" content="Salsamentaria con embutidos, quesos y ahumados. Calidad garantizada, precios justos y atención rápida." />
+  <style>
+    :root{
+      --bg: #ffffff;           
+      --bg-soft:#fafafa;       
+      --card:#ffffff;          
+      --text:#222222;          
+      --muted:#555555;         
+      --brand:#3f51b5;         /* Azul */
+      --brand-2:#9c27b0;       /* Morado */
+      --accent:#673ab7;        
+      --chip:#f3f4f6;          
+      --border:#e6e6ef;        
+      --shadow: 0 6px 18px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      /* Fondo claro con tinte azul–morado muy suave */
+      background: linear-gradient(180deg, #eef2ff 0%, #f5f3ff 100%);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    header{
+      background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      color:#fff;
+      position:sticky;top:0;
+      z-index:50;
+      box-shadow:0 2px 12px rgba(0,0,0,.1);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 180deg,var(--brand),var(--brand-2));box-shadow:var(--shadow)}
+    .brand h1{font-size:18px;margin:0;font-weight:700}
+    .nav a.btn{padding:10px 14px;border-radius:12px;background:#fff;color:var(--brand);font-weight:700;box-shadow:var(--shadow)}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:36px 0 22px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+    .hero .card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+    .hero h2{font-size:38px;margin:6px 0 10px;line-height:1.05}
+    .hero h2 .accent{background: linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent;}
+    .hero p{color:var(--muted);margin:0 0 12px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .chip{background:var(--chip);border:1px solid var(--border);padding:8px 10px;border-radius:999px;font-size:12px}
+    .searchbar{display:flex;gap:10px;margin-top:12px}
+    .searchbar input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text)}
+    .searchbar button{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--brand);color:#fff;font-weight:800}
+
+    .gallery{padding:12px 0 28px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+    .toolbar button{padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text)}
+    .toolbar button.active{background:var(--brand);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:460px){.grid{grid-template-columns:1fr}}
+    .product{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+    .product .media{position:relative;aspect-ratio:4/3;overflow:hidden}
+    .product .media img{width:100%;height:100%;object-fit:cover;transition:scale .5s ease}
+    .product:hover .media img{scale:1.06}
+    .tag{position:absolute;left:10px;top:10px;background:var(--brand);color:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+    .content{padding:14px}
+    .title{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+    .title h3{margin:0;font-size:16px}
+    .price{font-weight:800;color:var(--brand)}
+    .muted{color:var(--muted);font-size:12px}
+    .cta{margin-top:auto;display:flex;gap:8px;padding:14px}
+    .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text);cursor:pointer}
+    .btn.primary{background:var(--brand);color:#fff;font-weight:800}
+
+    .promo{margin:26px 0;display:grid;grid-template-columns:2fr 1fr;gap:16px}
+    @media (max-width:900px){.promo{grid-template-columns:1fr}}
+    .promo .card{border:1px solid var(--border);border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+    .promo .card .inner{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;align-items:center;padding:16px}
+    @media (max-width:700px){.promo .card .inner{grid-template-columns:1fr}}
+    .promo strong{color:var(--brand)}
+
+    .info{display:grid;grid-template-columns:1.6fr 1.4fr;gap:16px;margin:30px 0}
+    @media (max-width:900px){.info{grid-template-columns:1fr}}
+    .panel{border:1px solid var(--border);border-radius:22px;padding:16px;background:#fff;box-shadow:var(--shadow)}
+
+    footer{
+      background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      color:#fff;
+      text-align:center;
+      padding:20px;
+      margin-top:30px;
+    }
+
+    .float-whatsapp{position:fixed;right:18px;bottom:18px;background:#25D366;border-radius:999px;padding:14px 16px;display:flex;gap:8px;align-items:center;color:#fff;font-weight:800;box-shadow:var(--shadow)}
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="Marca">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Salsamentaria La Concepción</h1>
+      </div>
+      <nav>
+        <a class="btn" href="#catalogo">Ver catálogo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" aria-label="Portada">
+      <div class="card">
+        <p class="chip" aria-label="Slogan">Fresco • Sabroso • Local</p>
+        <h2>Embutidos, quesos y ahumados <span class="accent">de calidad</span> para tu mesa</h2>
+        <p>Atención rápida, precios justos y entrega a domicilio. Haz tu pedido por WhatsApp o recoge en punto de venta.</p>
+        <div class="chips" role="list" aria-label="Diferenciales">
+          <span class="chip" role="listitem">Cortes del día</span>
+          <span class="chip" role="listitem">Productos artesanales</span>
+          <span class="chip" role="listitem">Ofertas semanales</span>
+          <span class="chip" role="listitem">Pago con tarjeta</span>
+        </div>
+        <div class="searchbar">
+          <input id="q" type="search" placeholder="Buscar: jamón, chorizo, queso…" aria-label="Buscar productos" />
+          <button id="btnBuscar">Buscar</button>
+        </div>
+        <p class="muted" style="margin-top:8px">Dirección: <strong>Tu dirección aquí</strong> • Horario: <strong>L–S 8:00–18:00</strong></p>
+      </div>
+      <div class="card" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=1200&auto=format&fit=crop" alt="Tabla de embutidos y quesos" style="border-radius:16px"/>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="gallery" id="catalogo">
+      <div class="toolbar">
+        <button class="active" data-filter="all">Todo</button>
+        <button data-filter="embutidos">Embutidos</button>
+        <button data-filter="quesos">Quesos</button>
+        <button data-filter="ahumados">Ahumados</button>
+        <button data-filter="ofertas">Ofertas</button>
+      </div>
+
+      <div class="grid" id="grid">
+        <!-- PRODUCTO 1 -->
+        <article class="product" data-cat="embutidos ofertas" data-name="salchichon premium" data-price="15900">
+          <div class="media">
+            <span class="tag">-10%</span>
+            <img src="https://images.unsplash.com/photo-1526313478758-2e1b62dc6b35?q=80&w=1200&auto=format&fit=crop" alt="Salchichón premium" />
+          </div>
+          <div class="content">
+            <div class="title">
+              <h3>Salchichón Premium x 250 g</h3>
+              <span class="price">$15.900</span>
+            </div>
+            <p class="muted">Textura suave y sabor balanceado. Ideal para sándwiches.</p>
+          </div>
+          <div class="cta">
+            <button class="btn" data-qty="1" data-item="Salchichón Premium 250 g">Detalles</button>
+            <button class="btn primary wpp" data-item="Salchichón Premium 250 g" data-price="15900">Pedir por WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 2 -->
+        <article class="product" data-cat="quesos ofertas" data-name="queso mozzarella" data-price="28900">
+          <div class="media">
+            <span class="tag">TOP</span>
+            <img src="https://images.unsplash.com/photo-1620066274135-cb16dd26ad6f?q=80&w=1200&auto=format&fit=crop" alt="Queso mozzarella" />
+          </div>
+          <div class="content">
+            <div class="title">
+              <h3>Queso Mozzarella x 500 g</h3>
+              <span class="price">$28.900</span>
+            </div>
+            <p class="muted">Ideal para pizzas, lasañas y sandwiches. Fresco y elástico.</p>
+          </div>
+          <div class="cta">
+            <button class="btn" data-qty="1" data-item="Queso Mozzarella 500 g">Detalles</button>
+            <button class="btn primary wpp" data-item="Queso Mozzarella 500 g" data-price="28900">Pedir por WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 3 -->
+        <article class="product" data-cat="embutidos" data-name="chorizo ahumado" data-price="19900">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1582794543303-53f6cfeb6349?q=80&w=1200&auto=format&fit=crop" alt="Chorizo ahumado" />
+          </div>
+          <div class="content">
+            <div class="title">
+              <h3>Chorizo Ahumado x 400 g</h3>
+              <span class="price">$19.900</span>
+            </div>
+            <p class="muted">Sabor intenso con ahumado natural. Perfecto para asados.</p>
+          </div>
+          <div class="cta">
+            <button class="btn" data-qty="1" data-item="Chorizo Ahumado 400 g">Detalles</button>
+            <button class="btn primary wpp" data-item="Chorizo Ahumado 400 g" data-price="19900">Pedir por WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 4 -->
+        <article class="product" data-cat="embutidos" data-name="jamon artesanal" data-price="24900">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1568051243858-f1a45add64d2?q=80&w=1200&auto=format&fit=crop" alt="Jamón artesanal" />
+          </div>
+          <div class="content">
+            <div class="title">
+              <h3>Jamón Artesanal x 300 g</h3>
+              <span class="price">$24.900</span>
+            </div>
+            <p class="muted">Curado lentamente, bajo en sodio. Rebanado fino.</p>
+          </div>
+          <div class="cta">
+            <button class="btn" data-qty="1" data-item="Jamón Artesanal 300 g">Detalles</button>
+            <button class="btn primary wpp" data-item="Jamón Artesanal 300 g" data-price="24900">Pedir por WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 5 -->
+        <article class="product" data-cat="ahumados" data-name="tocineta" data-price="23900">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Tocineta" />
+          </div>
+          <div class="content">
+            <div class="title">
+              <h3>Tocineta en Láminas x 250 g</h3>
+              <span class="price">$23.900</span>
+            </div>
+            <p class="muted">Crocante, con el punto justo de grasa. Sin gluten.</p>
+          </div>
+          <div class="cta">
+            <button class="btn" data-qty="1" data-item="Tocineta 250 g">Detalles</button>
+            <button class="btn primary wpp" data-item="Tocineta 250 g" data-price="23900">Pedir por WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 6 -->
+        <article class="product" data-cat="quesos" data-name="queso campesino" data-price="17900">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1552767059-8f6995760c78?q=80&w=1200&auto=format&fit=crop" alt="Queso campesino" />
+          </div>
+          <div class="content">
+            <div class="title">
+              <h3>Queso Campesino x 400 g</h3>
+              <span class="price">$17.900</span>
+            </div>
+            <p class="muted">Fresco, suave y bajo en sal. Perfecto para el desayuno.</p>
+          </div>
+          <div class="cta">
+            <button class="btn" data-qty="1" data-item="Queso Campesino 400 g">Detalles</button>
+            <button class="btn primary wpp" data-item="Queso Campesino 400 g" data-price="17900">Pedir por WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 7 -->
+        <article class="product" data-cat="embutidos" data-name="mortadela" data-price="12900">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1526313445116-b46a3e5fb7c7?q=80&w=1200&auto=format&fit=crop" alt="Mortadela" />
+          </div>
+          <div class="content">
+            <div class="title">
+              <h3>Mortadela Tradicional x 250 g</h3>
+              <span class="price">$12.900</span>
+            </div>
+            <p class="muted">Sabor clásico, rendidora y versátil para recetas.</p>
+          </div>
+          <div class="cta">
+            <button class="btn" data-qty="1" data-item="Mortadela 250 g">Detalles</button>
+            <button class="btn primary wpp" data-item="Mortadela 250 g" data-price="12900">Pedir por WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 8 -->
+        <article class="product" data-cat="ahumados" data-name="pechuga de pavo" data-price="31900">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1475090380746-a72b19ce9280?q=80&w=1200&auto=format&fit=crop" alt="Pechuga de pavo ahumada" />
+          </div>
+          <div class="content">
+            <div class="title">
+              <h3>Pechuga de Pavo Ahumada x 300 g</h3>
+              <span class="price">$31.900</span>
+            </div>
+            <p class="muted">Alta en proteína, baja en grasa. Ideal para lonchear.</p>
+          </div>
+          <div class="cta">
+            <button class="btn" data-qty="1" data-item="Pechuga de Pavo Ahumada 300 g">Detalles</button>
+            <button class="btn primary wpp" data-item="Pechuga de Pavo Ahumada 300 g" data-price="31900">Pedir por WhatsApp</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Banner promo -->
+    <section class="promo" aria-label="Promoción de la semana">
+      <div class="card">
+        <div class="inner">
+          <div>
+            <h3 style="margin:0 0 6px">Combo Desayuno Familiar</h3>
+            <p class="muted">Pan tajado + Queso mozzarella 250 g + Jamón 200 g + Jugo</p>
+            <p style="font-size:28px;font-weight:900;margin:12px 0"><span style="color:var(--brand)">$24.900</span> <span class="muted" style="font-size:14px">Antes $29.900</span></p>
+            <button class="btn primary wpp" data-item="Combo Desayuno Familiar" data-price="24900">Quiero este combo</button>
+          </div>
+          <img src="https://images.unsplash.com/photo-1542691457-cbe4df041eb2?q=80&w=1200&auto=format&fit=crop" alt="Combo de desayuno" style="border-radius:16px"/>
+        </div>
+      </div>
+      <div class="card" style="padding:16px">
+        <h4 style="margin:0 0 6px">Envíos a domicilio</h4>
+        <p class="muted">Cobertura en zona urbana. Tiempo de entrega: 30–60 min.</p>
+        <div class="list">
+          <div class="row"><span>Pedido mínimo</span><strong>$15.000</strong></div>
+          <div class="row"><span>Costo de envío</span><strong>Desde $3.000</strong></div>
+          <div class="row"><span>Métodos de pago</span><strong>Efectivo, Nequi, Tarjeta</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Información -->
+    <section class="info" aria-label="Información del negocio">
+      <div class="panel">
+        <h3 style="margin:0 0 8px">¿Dónde estamos?</h3>
+        <p class="muted">Dirección: <strong>Tu dirección aquí</strong></p>
+        <div style="aspect-ratio:16/9;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;display:grid;place-items:center">
+          <p class="muted">Aquí puedes insertar tu mapa (iframe de Google Maps)</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 8px">Horarios y contacto</h3>
+        <div style="display:grid;gap:10px;margin-top:10px">
+          <div style="display:flex;justify-content:space-between"><span>Lunes a Viernes</span><strong>8:00 am – 8:00 pm</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Sábados</span><strong>8:00 am – 6:00 pm</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Domingos / Festivos</span><strong>10:00 am – 2:00 pm</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Teléfono</span><strong id="tel">+57 300 000 0000</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>WhatsApp</span><strong id="wap">+57 300 000 0000</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Email</span><strong>contacto@tusalsamentaria.com</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Salsamentaria La Concepción. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a id="floatWpp" class="float-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">WhatsApp</a>
+
+  <script>
+    // Año automático
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Teléfono / WhatsApp (coloca tu número real en formato internacional sin espacios)
+    const phone = '+573000000000';
+    const wppBase = 'https://wa.me/';
+
+    const wapText = document.getElementById('wap');
+    const telText = document.getElementById('tel');
+    const floatWpp = document.getElementById('floatWpp');
+
+    if (wapText) wapText.textContent = phone;
+    if (telText) telText.textContent = phone;
+    floatWpp.href = wppBase + phone.replace(/[^\\d+]/g,'') + '?text=' + encodeURIComponent('Hola, quiero hacer un pedido.');
+
+    // Filtro por categoría
+    const toolbar = document.querySelector('.toolbar');
+    const buttons = toolbar.querySelectorAll('button');
+    const grid = document.getElementById('grid');
+
+    toolbar.addEventListener('click', (e)=>{
+      if(e.target.tagName !== 'BUTTON') return;
+      buttons.forEach(b=>b.classList.remove('active'));
+      e.target.classList.add('active');
+      const cat = e.target.dataset.filter;
+      Array.from(grid.children).forEach(card =>{
+        const ok = cat === 'all' || card.dataset.cat.includes(cat);
+        card.style.display = ok ? 'flex' : 'none';
+      });
+    });
+
+    // Búsqueda por texto
+    const q = document.getElementById('q');
+    const btnBuscar = document.getElementById('btnBuscar');
+    function applySearch(){
+      const term = q.value.trim().toLowerCase();
+      Array.from(grid.children).forEach(card =>{
+        const name = card.dataset.name;
+        card.style.display = name.includes(term) ? 'flex' : 'none';
+      });
+    }
+    q.addEventListener('input', applySearch);
+    btnBuscar.addEventListener('click', applySearch);
+
+    // Botones de WhatsApp por producto
+    document.querySelectorAll('.wpp').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const item = btn.dataset.item;
+        const price = btn.dataset.price;
+        const msg = `Hola, quiero *${item}* ($${Number(price).toLocaleString('es-CO')}). ¿Está disponible?`;
+        window.open(wppBase + phone.replace(/[^\\d+]/g,'') + '?text=' + encodeURIComponent(msg), '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
